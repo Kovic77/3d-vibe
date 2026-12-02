@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "build123d": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--quiet", "build123d-mcp", "--allow-imports", "fdm,models"]
+    }
+  }
+}

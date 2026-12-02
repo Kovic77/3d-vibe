@@ -1,0 +1,9 @@
+---
+description: Parametric build123d CAD workspace for FDM printing
+alwaysApply: true
+---
+
+This repository's canonical agent instructions are in @CLAUDE.md. Follow them exactly:
+`src/models/<name>.py` is the source of truth, use the `build123d` MCP server to execute,
+measure, validate and render, and use `uv run cad build <name> --export` for STL/STEP/3MF.
+Detailed workflow skills: `.claude/skills/b123d-modeling`, `b123d-edit`, `b123d-repair`.

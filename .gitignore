@@ -1,0 +1,27 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Generated manufacturing files and previews: rebuild with `uv run cad build <name> --export`
+output/**
+!output/**/
+!output/**/.gitkeep
+
+# Large reference meshes/CAD are usually not worth versioning; remove these lines to track them
+references/**/*.stl
+references/**/*.3mf
+
+# Personal workspace: your own models, their tests, reference files and one-off scripts.
+# `cad`, pytest and the MCP session pick up private/models and private/tests automatically.
+private/
+
+# Local / machine-specific
+.claude/settings.local.json
+.DS_Store
+*.log

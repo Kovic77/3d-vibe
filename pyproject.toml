@@ -1,0 +1,55 @@
+[project]
+name = "3d-vibe"
+version = "0.1.0"
+description = "AI-assisted parametric CAD workspace for FDM 3D printing (build123d + MCP)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md", "third_party_licenses/*"]
+authors = [{ name = "Michal Šimkovič" }]
+keywords = ["cad", "build123d", "3d-printing", "fdm", "mcp", "claude-code"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # build123d-mcp 0.3.x requires build123d <0.12; pin explicitly so the MCP
+    # session and the local `cad` CLI always run the same CAD kernel version.
+    "build123d>=0.11,<0.12",
+    "build123d-mcp>=0.3.90,<0.4",
+    "lib3mf>=2.4",   # 3MF export via build123d.Mesher
+    "vtk>=9.3",      # offscreen preview rendering in the `cad` CLI
+    "pillow",        # render contact sheets
+    "ocp-viewer>=1.1.3",
+    "manifold3d>=3.5.4",
+]
+
+[project.scripts]
+cad = "cadpipe.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# fdm     - FDM design helpers, importable from models AND inside the MCP sandbox
+# models  - canonical parametric model sources (one file per part)
+# cadpipe - local build/validate/render/export pipeline (never imported by models)
+packages = ["src/fdm", "src/models", "src/cadpipe"]
+
+[tool.pytest.ini_options]
+# private/tests: tests of git-ignored personal models (private/models); absent in a fresh clone
+testpaths = ["tests", "private/tests"]
+norecursedirs = ["archive"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "private/tests"]
+extend-exclude = ["archive"]
+
+[tool.ruff.lint]
+# models use `from build123d import *` by convention (matches build123d docs and the MCP sandbox);
+# `make(p: Params = Params())` is safe because Params is a frozen dataclass.
+per-file-ignores = { "src/models/*.py" = ["F403", "F405", "B008"], "private/models/*.py" = ["F403", "F405", "B008"], "src/fdm/*.py" = ["F403", "F405"] }
+
+[tool.ruff.lint.isort]
+known-first-party = ["fdm", "models", "cadpipe"]
