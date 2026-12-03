@@ -52,7 +52,10 @@ def teardrop(diameter: float, overhang_deg: float = 45.0) -> Sketch:
     tip_y = r / math.sin(half_angle)
     tangent_x = r * math.cos(half_angle)
     tangent_y = r * math.sin(half_angle)
-    tip = Polygon((-tangent_x, tangent_y), (0, tip_y), (tangent_x, tangent_y), align=None)
+    # Counter-clockwise (normal +Z) like Circle, so the union fuses into ONE face. A clockwise
+    # triangle stays a separate, reversed face: extrude() pushes it the opposite way and the
+    # cut hole comes out round, without its tip.
+    tip = Polygon((tangent_x, tangent_y), (0, tip_y), (-tangent_x, tangent_y), align=None)
     return Circle(r) + tip
 
 
